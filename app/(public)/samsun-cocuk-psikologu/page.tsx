@@ -4,7 +4,7 @@ import Image from 'next/image';
 import { TrackedLink } from '@/components/tracked-link';
 import { TrackedAnchor } from '@/components/tracked-anchor';
 import {
-    buildLocalBusinessSchema,
+    buildBusinessSchema,
     buildFAQSchema,
     buildBreadcrumbSchema,
     buildPersonSchema,
@@ -74,14 +74,7 @@ const cocukAlanlari = [
 ];
 
 export default function SamsunCocukPsikologuPage() {
-    const localBusinessJsonLd = buildLocalBusinessSchema({
-        id: 'samsun-cocuk-psikologu',
-        name: 'Samsun Çocuk Psikoloğu - Uzman Psk. Lokman Yılmaz',
-        description: 'Samsun Atakum\'da çocuklara yönelik profesyonel psikolojik danışmanlık hizmeti',
-        url: `${SITE_URL}/samsun-cocuk-psikologu`,
-        address: ADDRESS_ATAKUM,
-        geo: { latitude: '41.3287', longitude: '36.2921' },
-    });
+    const localBusinessJsonLd = buildBusinessSchema();
 
     const faqJsonLd = buildFAQSchema(faqItems);
     const breadcrumbJsonLd = buildBreadcrumbSchema([{ name: 'Samsun Çocuk Psikoloğu', path: '/samsun-cocuk-psikologu' }]);

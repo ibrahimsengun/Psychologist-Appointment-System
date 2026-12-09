@@ -62,7 +62,7 @@ export async function generateMetadata(
   const title = cleanBlogTitle(post.title);
 
   return {
-    title: `${title} | Samsun Psikolog ${PERSON_NAME}`,
+    title: `${title} | Uzman Psk. ${PERSON_NAME}`,
     description: description,
     openGraph: {
       title,

@@ -4,7 +4,7 @@ import Image from 'next/image';
 import { TrackedLink } from '@/components/tracked-link';
 import { TrackedAnchor } from '@/components/tracked-anchor';
 import {
-    buildLocalBusinessSchema,
+    buildBusinessSchema,
     buildFAQSchema,
     buildBreadcrumbSchema,
     buildPersonSchema,
@@ -74,14 +74,7 @@ const aileDanismanligiAlanlari = [
 ];
 
 export default function AtakumAileDanismaniPage() {
-    const localBusinessJsonLd = buildLocalBusinessSchema({
-        id: 'atakum-aile-danismani',
-        name: 'Atakum Aile Danışmanı - Uzman Psk. Lokman Yılmaz',
-        description: 'Samsun Atakum\'da profesyonel aile danışmanlığı ve evlilik danışmanlığı hizmeti',
-        url: `${SITE_URL}/atakum-aile-danismani`,
-        address: ADDRESS_ATAKUM,
-        geo: { latitude: '41.3287', longitude: '36.2921' },
-    });
+    const localBusinessJsonLd = buildBusinessSchema();
 
     const faqJsonLd = buildFAQSchema(faqItems);
     const breadcrumbJsonLd = buildBreadcrumbSchema([{ name: 'Atakum Aile Danışmanı', path: '/atakum-aile-danismani' }]);

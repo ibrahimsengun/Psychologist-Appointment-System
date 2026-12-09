@@ -13,8 +13,6 @@ export const PERSON_EMAIL = 'psk.lokmanylmz@gmail.com';
 export const PERSON_IMAGE =
     'https://amajmmkliepackibyxqe.supabase.co/storage/v1/object/public/blog-images/WhatsApp%20Image%202025-12-19%20at%2017.02.36.jpeg';
 
-export const ORG_NAME = 'Psikodemy';
-
 // Sayfa kendi openGraph'ını tanımlayınca layout'taki görsel kaybolur; her sayfa bunu eklemeli
 export const OG_IMAGE = {
     url: `${SITE_URL}/og-image.png`,
@@ -32,29 +30,27 @@ export const ADDRESS_SAMSUN = {
     addressCountry: 'TR',
 };
 
-export const ADDRESS_ATAKUM = {
-    '@type': 'PostalAddress' as const,
-    streetAddress: 'Cumhuriyet Mahallesi 93. Sokak No:21 Daire 12',
-    addressLocality: 'Atakum',
-    addressRegion: 'Samsun',
-    postalCode: '55200',
-    addressCountry: 'TR',
-};
+// Tek adres var; eski içe aktarmalar bozulmasın diye aynı nesne
+export const ADDRESS_ATAKUM = ADDRESS_SAMSUN;
 
+// Google İşletme Profili ve site metniyle aynı olmalı
 export const OPENING_HOURS = [
     {
         '@type': 'OpeningHoursSpecification' as const,
-        dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
-        opens: '09:00',
-        closes: '18:00',
-    },
-    {
-        '@type': 'OpeningHoursSpecification' as const,
-        dayOfWeek: ['Saturday'],
-        opens: '09:00',
-        closes: '14:00',
+        dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
+        opens: '10:00',
+        closes: '21:00',
     },
 ];
+
+// Sitedeki tek işletme kaydı; Google İşletme Profili'ndeki adla birebir aynı
+export const BUSINESS_NAME = `Uzman Psk. ${PERSON_NAME}`;
+export const BUSINESS_ID = `${SITE_URL}/#business`;
+const BUSINESS_GEO = {
+    '@type': 'GeoCoordinates' as const,
+    latitude: '41.3287',
+    longitude: '36.2921',
+};
 
 export const AREA_SERVED = [
     {
@@ -91,59 +87,31 @@ export function buildPersonSchema(overrides?: {
         telephone: PERSON_PHONE,
         email: PERSON_EMAIL,
         worksFor: {
-            '@type': 'Organization',
-            name: ORG_NAME,
+            '@type': 'ProfessionalService',
+            '@id': BUSINESS_ID,
+            name: BUSINESS_NAME,
         },
     };
 }
 
-/** Profesyonel Hizmet (ProfessionalService) schema'sı – Ana sayfa */
-export function buildProfessionalServiceSchema() {
+/** İşletme (ProfessionalService) schema'sı – tüm sayfalarda aynı tek kayıt */
+export function buildBusinessSchema() {
     return {
         '@context': 'https://schema.org',
         '@type': 'ProfessionalService',
-        name: `Uzman Psk. ${PERSON_NAME}`,
-        description: 'Samsun Aile Danışmanı ve Psikolojik Destek',
+        '@id': BUSINESS_ID,
+        name: BUSINESS_NAME,
+        description: "Samsun Atakum'da yüz yüze, Türkiye genelinde online psikolojik danışmanlık ve aile danışmanlığı",
         image: PERSON_IMAGE,
         logo: PERSON_IMAGE,
         url: SITE_URL,
         address: ADDRESS_SAMSUN,
+        geo: BUSINESS_GEO,
         areaServed: AREA_SERVED,
         telephone: PERSON_PHONE,
-        priceRange: '$$',
-        openingHoursSpecification: OPENING_HOURS,
-    };
-}
-
-/** Yerel İşletme (LocalBusiness) schema'sı – Landing page'ler */
-export function buildLocalBusinessSchema(options: {
-    id: string;
-    name: string;
-    description: string;
-    url: string;
-    address?: object;
-    geo?: { latitude: string; longitude: string };
-}) {
-    return {
-        '@context': 'https://schema.org',
-        '@type': 'LocalBusiness',
-        '@id': `${SITE_URL}/#${options.id}`,
-        name: options.name,
-        description: options.description,
-        url: options.url,
-        telephone: PERSON_PHONE,
         email: PERSON_EMAIL,
-        address: options.address ?? ADDRESS_SAMSUN,
-        ...(options.geo && {
-            geo: {
-                '@type': 'GeoCoordinates',
-                latitude: options.geo.latitude,
-                longitude: options.geo.longitude,
-            },
-        }),
-        openingHoursSpecification: OPENING_HOURS,
         priceRange: '$$',
-        image: PERSON_IMAGE,
+        openingHoursSpecification: OPENING_HOURS,
     };
 }
 

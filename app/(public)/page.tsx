@@ -11,7 +11,7 @@ import Hero from '@/components/hero';
 import ReviewsSection from '@/components/reviews-section';
 import Services from '@/components/services';
 import VideoSection from '@/components/video-section';
-import { buildProfessionalServiceSchema, buildPersonSchema, JsonLd, SITE_URL } from '@/lib/schema';
+import { buildBusinessSchema, buildPersonSchema, JsonLd, SITE_URL } from '@/lib/schema';
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
@@ -29,7 +29,7 @@ export default async function Home() {
     getReviews()
   ]);
 
-  const businessJsonLd = buildProfessionalServiceSchema();
+  const businessJsonLd = buildBusinessSchema();
   const personJsonLd = buildPersonSchema();
 
   return (

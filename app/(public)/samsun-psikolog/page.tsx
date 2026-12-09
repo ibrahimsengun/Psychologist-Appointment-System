@@ -5,7 +5,7 @@ import Image from 'next/image';
 import { TrackedLink } from '@/components/tracked-link';
 import { TrackedAnchor } from '@/components/tracked-anchor';
 import {
-    buildLocalBusinessSchema,
+    buildBusinessSchema,
     buildFAQSchema,
     buildBreadcrumbSchema,
     buildPersonSchema,
@@ -82,14 +82,7 @@ const uzmanlikAlanlari = [
 export default async function SamsunPsikologPage() {
     const services = await getPublishedServices();
 
-    const localBusinessJsonLd = buildLocalBusinessSchema({
-        id: 'samsun-psikolog',
-        name: 'Samsun Psikolog - Uzman Psk. Lokman Yılmaz',
-        description: 'Samsun\'da uzman psikolog ve psikolojik danışmanlık hizmetleri. Bireysel, aile ve çocuk danışmanlığı.',
-        url: `${SITE_URL}/samsun-psikolog`,
-        address: ADDRESS_SAMSUN,
-        geo: { latitude: '41.3287', longitude: '36.2921' },
-    });
+    const localBusinessJsonLd = buildBusinessSchema();
 
     const faqJsonLd = buildFAQSchema(faqItems);
     const breadcrumbJsonLd = buildBreadcrumbSchema([{ name: 'Samsun Psikolog', path: '/samsun-psikolog' }]);

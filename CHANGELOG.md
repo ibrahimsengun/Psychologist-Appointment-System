@@ -2,6 +2,14 @@
 
 Bu projedeki önemli değişiklikler burada tutulur. Sürümler [SemVer](https://semver.org/lang/tr/) kuralını izler.
 
+## [1.2.2] - 2026-12-09
+
+### Düzeltildi
+
+- Blog yazılarının arama sonucu başlığındaki "Samsun Psikolog" eki "Uzman Psk. Lokman Yılmaz" olarak değişti. Yüzlerce yazı artık ana sayfa ve /samsun-psikolog ile aynı aramada yarışmıyor.
+- Sitedeki işletme bilgisi tek kayıtta birleşti. Ana sayfa ve dört bölge sayfası artık aynı adı ("Uzman Psk. Lokman Yılmaz"), aynı adresi ve aynı kimliği gösteriyor; daha önce beş farklı işletme adı ve ayrıca "Psikodemy" kurumu vardı.
+- Yapısal verideki çalışma saatleri, footer ile aynı şekilde her gün 10:00–21:00 oldu.
+
 ## [1.2.1] - 2026-12-09
 
 ### Düzeltildi

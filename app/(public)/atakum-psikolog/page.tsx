@@ -5,7 +5,7 @@ import Image from 'next/image';
 import { TrackedLink } from '@/components/tracked-link';
 import { TrackedAnchor } from '@/components/tracked-anchor';
 import {
-    buildLocalBusinessSchema,
+    buildBusinessSchema,
     buildFAQSchema,
     buildBreadcrumbSchema,
     buildPersonSchema,
@@ -62,14 +62,7 @@ const faqItems = [
 export default async function AtakumPsikologPage() {
     const services = await getPublishedServices();
 
-    const localBusinessJsonLd = buildLocalBusinessSchema({
-        id: 'atakum-psikolog',
-        name: 'Uzman Psk. Lokman Yılmaz - Atakum Psikolog',
-        description: 'Samsun Atakum\'da uzman psikolog ve aile danışmanlığı hizmetleri',
-        url: `${SITE_URL}/atakum-psikolog`,
-        address: ADDRESS_ATAKUM,
-        geo: { latitude: '41.3287', longitude: '36.2921' },
-    });
+    const localBusinessJsonLd = buildBusinessSchema();
 
     const faqJsonLd = buildFAQSchema(faqItems);
     const breadcrumbJsonLd = buildBreadcrumbSchema([{ name: 'Atakum Psikolog', path: '/atakum-psikolog' }]);
