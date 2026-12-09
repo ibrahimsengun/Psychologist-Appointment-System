@@ -2,6 +2,12 @@
 
 Bu projedeki önemli değişiklikler burada tutulur. Sürümler [SemVer](https://semver.org/lang/tr/) kuralını izler.
 
+## [1.2.4] - 2026-12-09
+
+### Değişti
+
+- Sitenin yapısal verisine Lokman Yılmaz'ın Instagram ve doktorsitesi profilleri eklendi. Arama motorları ve yapay zekâ asistanları siteyi bu dış profillerle aynı kişi olarak eşleştirebiliyor.
+
 ## [1.2.3] - 2026-12-09
 
 ### Düzeltildi

@@ -13,6 +13,13 @@ export const PERSON_EMAIL = 'psk.lokmanylmz@gmail.com';
 export const PERSON_IMAGE =
     'https://amajmmkliepackibyxqe.supabase.co/storage/v1/object/public/blog-images/WhatsApp%20Image%202025-12-19%20at%2017.02.36.jpeg';
 
+// Lokman Yılmaz'ın site dışındaki resmi profilleri; arama motorları ve yapay zekâ
+// sistemleri kişiyi bu profillerle eşleştirir. Yeni profil açılınca buraya eklenir.
+export const SAME_AS = [
+    'https://www.instagram.com/psikologlokmanyilmaz/',
+    'https://www.doktorsitesi.com/uzm-psk-lokman-yilmaz/psikoloji/samsun',
+];
+
 // Sayfa kendi openGraph'ını tanımlayınca layout'taki görsel kaybolur; her sayfa bunu eklemeli
 export const OG_IMAGE = {
     url: `${SITE_URL}/og-image.png`,
@@ -86,6 +93,7 @@ export function buildPersonSchema(overrides?: {
         address: overrides?.address ?? ADDRESS_SAMSUN,
         telephone: PERSON_PHONE,
         email: PERSON_EMAIL,
+        sameAs: SAME_AS,
         worksFor: {
             '@type': 'ProfessionalService',
             '@id': BUSINESS_ID,
@@ -112,6 +120,7 @@ export function buildBusinessSchema() {
         email: PERSON_EMAIL,
         priceRange: '$$',
         openingHoursSpecification: OPENING_HOURS,
+        sameAs: SAME_AS,
     };
 }
 
