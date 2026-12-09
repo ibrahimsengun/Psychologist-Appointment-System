@@ -1,3 +1,4 @@
+import { demoteContentHeadings } from '@/lib/demote-content-headings';
 import { getServiceBySlug, getPublishedServices } from '@/actions/service-actions';
 import { Breadcrumb } from '@/components/ui/breadcrumb';
 import Image from 'next/image';
@@ -156,7 +157,7 @@ export default async function ServiceDetailPage({ params }: { params: Promise<{ 
                     {service.content && (
                         <div
                             className="prose prose-lg dark:prose-invert max-w-none"
-                            dangerouslySetInnerHTML={{ __html: service.content }}
+                            dangerouslySetInnerHTML={{ __html: demoteContentHeadings(service.content) }}
                         />
                     )}
 

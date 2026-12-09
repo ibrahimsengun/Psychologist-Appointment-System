@@ -1,3 +1,4 @@
+import { demoteContentHeadings } from '@/lib/demote-content-headings';
 import { getPublishedPostBySlug, getPublishedPosts } from '@/actions/blog-actions';
 import { getBlogPostCategories } from '@/actions/category-actions';
 import { getRelatedPosts } from '@/actions/related-posts-actions';
@@ -177,7 +178,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
 
       <div
         className="prose prose-lg dark:prose-invert max-w-none"
-        dangerouslySetInnerHTML={{ __html: post.content }}
+        dangerouslySetInnerHTML={{ __html: demoteContentHeadings(post.content) }}
       />
 
       <BlogFaqSection faqs={faqs} />

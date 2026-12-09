@@ -2,6 +2,12 @@
 
 Bu projedeki önemli değişiklikler burada tutulur. Sürümler [SemVer](https://semver.org/lang/tr/) kuralını izler.
 
+## [1.2.1] - 2026-12-09
+
+### Düzeltildi
+
+- Blog yazısı ve hizmet sayfalarında içerikteki ana başlıklar (H1) ikinci düzey başlık (H2) olarak gösteriliyor. Her sayfada arama motorları için tek bir ana başlık, yani sayfa başlığı kalıyor. Kayıtlı içerik değişmedi.
+
 ## [1.2.0] - 2026-11-14
 
 ### Eklendi
