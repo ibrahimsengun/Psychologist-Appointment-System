@@ -2,6 +2,12 @@
 
 Bu projedeki önemli değişiklikler burada tutulur. Sürümler [SemVer](https://semver.org/lang/tr/) kuralını izler.
 
+## [1.2.3] - 2026-12-09
+
+### Düzeltildi
+
+- Var olmayan bir hizmet adresi (ör. `/hizmetler/null`) açıldığında sunucu hatası (500) yerine "sayfa bulunamadı" (404) gösteriliyor. Search Console'daki sunucu hatası kaydı ve Vercel'deki hizmet sayfası hataları bu yüzdendi.
+
 ## [1.2.2] - 2026-12-09
 
 ### Düzeltildi

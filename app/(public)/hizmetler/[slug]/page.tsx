@@ -32,7 +32,14 @@ export async function generateMetadata(
     parent: ResolvingMetadata
 ): Promise<Metadata> {
     const slug = (await params).slug;
-    const service = await getServiceBySlug(slug);
+
+    // Olmayan hizmette hata fırlatılırsa sayfa 404 yerine 500 döner
+    let service;
+    try {
+        service = await getServiceBySlug(slug);
+    } catch {
+        notFound();
+    }
 
     const description = service.meta_description || service.excerpt || service.description || '';
 
