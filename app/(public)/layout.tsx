@@ -15,7 +15,7 @@ export default async function PublicLayout({ children }: { children: React.React
   const whatsappSettings = await getWhatsAppSettings();
 
   return (
-    <div className="grid min-h-screen grid-rows-[auto_1fr_auto]">
+    <div className="site-v2 grid min-h-screen grid-cols-[minmax(0,1fr)] grid-rows-[auto_1fr_auto]">
       <Header />
       <main id="main-content">{children}</main>
       <Footer />

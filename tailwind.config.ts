@@ -51,6 +51,12 @@ const config = {
 					DEFAULT: 'hsl(var(--card))',
 					foreground: 'hsl(var(--card-foreground))'
 				},
+				ink: '#121410',
+				olive: { DEFAULT: '#4d6a10', dark: '#3d5509' },
+				leaf: '#6f9a0c',
+				lime: '#b4cd52',
+				pill: '#e7efcf',
+				blush: '#f6c4d6',
 				sidebar: {
 					DEFAULT: 'hsl(var(--sidebar-background))',
 					foreground: 'hsl(var(--sidebar-foreground))',
@@ -61,6 +67,10 @@ const config = {
 					border: 'hsl(var(--sidebar-border))',
 					ring: 'hsl(var(--sidebar-ring))'
 				}
+			},
+			fontFamily: {
+				display: ['"Instrument Serif"', 'Georgia', 'serif'],
+				tight: ['"Inter Tight Variable"', '"Inter Variable"', 'ui-sans-serif', 'system-ui', 'sans-serif']
 			},
 			borderRadius: {
 				lg: 'var(--radius)',

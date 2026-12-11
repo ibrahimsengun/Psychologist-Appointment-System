@@ -2,6 +2,21 @@
 
 Bu projedeki önemli değişiklikler burada tutulur. Sürümler [SemVer](https://semver.org/lang/tr/) kuralını izler.
 
+## [1.3.0] - 2026-12-11
+
+### Eklendi
+
+- Ana sayfa yeni tasarımla baştan kuruldu: açık zemin, zeytin ve lime tonları, Instrument Serif başlıklar ve buzlu cam yüzeyler. Bölümler kaydırdıkça yumuşakça beliriyor.
+- Ana sayfaya Google puanı, yorum sayısı ve hizmet sayısını sayaçla gösteren istatistik kartları eklendi.
+- "Süreç nasıl işler?" bölümü eklendi: masaüstünde üzerine gelince açılan üç adımlı panel, mobilde alt alta liste.
+- İletişim bölümü, gece manzarası degradesi ve süzülen yapraklar üzerinde buzlu bir kart olarak yeniden tasarlandı.
+
+### Değişti
+
+- Üst menü ekranın üstünde süzülen yuvarlak bir hap menüye, alt bilgi lime renkli ve animasyonlu logolu yeni bir düzene geçti. Bu iki parça tüm ziyaretçi sayfalarında görünür.
+- Ziyaretçi sayfalarının ana rengi ve yazı tipi (Inter Tight) yeni tasarıma göre güncellendi. Admin paneli değişmedi.
+- Hakkımda ve hizmetler bölümü koyu zeminde cam kartlarla gösteriliyor. Ana sayfada ilk 6 hizmet görselli kartla, diğerleri bağlantı olarak listeleniyor.
+
 ## [1.2.4] - 2026-12-09
 
 ### Değişti

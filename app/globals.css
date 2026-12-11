@@ -87,3 +87,186 @@
     @apply bg-background text-foreground;
   }
 }
+
+/* ------------------------------------------------------------------
+   Ziyaretçi sayfaları tasarımı (v2): zeytin/lime palet, Instrument Serif
+   başlıklar ve cam (liquid glass) yüzeyler. Admin paneline dokunmaz.
+   ------------------------------------------------------------------ */
+@layer base {
+  .site-v2 {
+    --primary: 80 74% 24%;
+    --primary-foreground: 75 63% 93%;
+    --ring: 80 74% 24%;
+    --accent: 75 50% 87%;
+    --accent-foreground: 80 74% 16%;
+    font-family: 'Inter Tight Variable', 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+    color: #121410;
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+@layer components {
+  .font-display-em em,
+  .serif-em {
+    font-family: 'Instrument Serif', Georgia, serif;
+    font-style: italic;
+    font-weight: 400;
+  }
+
+  /* Koyu zemin üstünde kullanılan cam yüzey */
+  .liquid-glass {
+    background: rgba(255, 255, 255, 0.01);
+    background-blend-mode: luminosity;
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    border: none;
+    box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.1);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .liquid-glass::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1.4px;
+    background: linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.45) 0%,
+      rgba(255, 255, 255, 0.15) 20%,
+      rgba(255, 255, 255, 0) 40%,
+      rgba(255, 255, 255, 0) 60%,
+      rgba(255, 255, 255, 0.15) 80%,
+      rgba(255, 255, 255, 0.45) 100%
+    );
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+
+  /* Açık zemin üstünde kullanılan cam yüzey */
+  .frost {
+    background: rgba(255, 255, 255, 0.55);
+    border: 1px solid rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(14px) saturate(1.2);
+    -webkit-backdrop-filter: blur(14px) saturate(1.2);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6), 0 10px 30px rgba(30, 40, 10, 0.08);
+  }
+
+  .glass-square {
+    position: absolute;
+    aspect-ratio: 1;
+    border-radius: 12px;
+    background: linear-gradient(135deg, rgba(231, 239, 207, 0.55), rgba(255, 255, 255, 0.12));
+    border: 1px solid rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(10px) saturate(1.2);
+    -webkit-backdrop-filter: blur(10px) saturate(1.2);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4);
+    animation: glass-flicker 5s ease-in-out infinite alternate;
+  }
+
+  .grid-square {
+    position: absolute;
+    width: 46px;
+    height: 46px;
+    border: 1px solid #edf0e8;
+    border-radius: 10px;
+    pointer-events: none;
+    animation: grid-pulse 4.8s ease-in-out infinite;
+  }
+
+  .pill-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    font-weight: 500;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: #e7efcf;
+    color: #2c3a10;
+    letter-spacing: 0.01em;
+  }
+
+  .btn-olive {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border-radius: 999px;
+    background: #4d6a10;
+    color: #f3f8e4;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 2px 6px rgba(60, 80, 10, 0.25);
+    transition: transform 0.3s, background 0.3s;
+  }
+  .btn-olive:hover {
+    transform: translateY(-1px);
+    background: #5a7c14;
+  }
+
+  /* Bilet kesikli istatistik kartı */
+  .ticket {
+    -webkit-mask:
+      radial-gradient(circle 17px at 0 55%, #0000 97%, #000) left / 51% 100% no-repeat,
+      radial-gradient(circle 17px at 100% 55%, #0000 97%, #000) right / 51% 100% no-repeat;
+    mask:
+      radial-gradient(circle 17px at 0 55%, #0000 97%, #000) left / 51% 100% no-repeat,
+      radial-gradient(circle 17px at 100% 55%, #0000 97%, #000) right / 51% 100% no-repeat;
+  }
+
+  /* Hero'daki yumuşak bulut lekeleri */
+  .soft-cloud {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(40px);
+    pointer-events: none;
+  }
+
+  .drift-a { animation: drift-a 14s ease-in-out infinite alternate; }
+  .drift-b { animation: drift-b 17s ease-in-out infinite alternate; }
+
+  /* Kaydırınca görünür olan öğeler (Reveal bileşeni) */
+  .reveal {
+    opacity: 0;
+    transform: translateY(var(--reveal-y, 24px));
+    filter: blur(var(--reveal-blur, 0px));
+    transition:
+      opacity 0.9s cubic-bezier(0.2, 0.8, 0.2, 1),
+      transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1),
+      filter 0.9s cubic-bezier(0.2, 0.8, 0.2, 1);
+    transition-delay: var(--reveal-delay, 0ms);
+  }
+  .reveal.is-visible {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+
+  .petal {
+    position: absolute;
+    top: -20px;
+    width: 10px;
+    height: 8px;
+    border-radius: 80% 0 80% 0;
+    background: #f6c4d6;
+    opacity: 0.85;
+    animation: petal-fall linear infinite;
+  }
+}
+
+@keyframes drift-a { to { transform: translateX(26px) translateY(4px); } }
+@keyframes drift-b { to { transform: translateX(-30px) translateY(6px); } }
+@keyframes glass-flicker { 0%, 60% { opacity: 1; } 100% { opacity: 0.25; } }
+@keyframes grid-pulse { 0%, 100% { opacity: 0; } 50% { opacity: 1; } }
+@keyframes petal-fall { to { transform: translate(var(--dx, 0), 110vh) rotate(540deg); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .drift-a, .drift-b, .petal, .glass-square, .grid-square { animation: none !important; }
+  .grid-square { opacity: 0.6; }
+  .reveal { opacity: 1; transform: none; filter: none; transition: none; }
+}

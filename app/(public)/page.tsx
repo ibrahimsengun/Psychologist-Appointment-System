@@ -3,14 +3,16 @@ import { getHomepageFAQs } from '@/actions/faq-actions';
 import { getReviews } from '@/actions/review-actions';
 import { getPublishedServices } from '@/actions/service-actions';
 import { getVideos } from '@/actions/video-actions';
-import About from '@/components/about';
-import Blog from '@/components/blog';
-import Contact from '@/components/contact';
-import { FAQSection } from '@/components/faq-section';
-import Hero from '@/components/hero';
-import ReviewsSection from '@/components/reviews-section';
-import Services from '@/components/services';
-import VideoSection from '@/components/video-section';
+import AboutIntro from '@/components/home/about-intro';
+import CtaContact from '@/components/home/cta-contact';
+import Faq from '@/components/home/faq';
+import Hero from '@/components/home/hero';
+import { BlogSection, VideosSection } from '@/components/home/journal';
+import Process from '@/components/home/process';
+import Reviews from '@/components/home/reviews';
+import Services from '@/components/home/services';
+import Stats from '@/components/home/stats';
+import { summarizeReviews } from '@/lib/reviews';
 import { buildBusinessSchema, buildPersonSchema, JsonLd, SITE_URL } from '@/lib/schema';
 import type { Metadata } from 'next';
 
@@ -31,21 +33,26 @@ export default async function Home() {
 
   const businessJsonLd = buildBusinessSchema();
   const personJsonLd = buildPersonSchema();
+  const reviewSummary = summarizeReviews(reviews);
 
   return (
     <>
       <JsonLd data={businessJsonLd} />
       <JsonLd data={personJsonLd} />
       <Hero />
-      <About />
+      <Stats
+        ratingAverage={reviewSummary?.average}
+        reviewCount={reviewSummary?.count}
+        serviceCount={services.length}
+      />
+      <AboutIntro />
       <Services services={services} />
-      <Blog blogPosts={blogPosts.slice(0, 3)} />
-      <div className="max-w-[100vw] overflow-x-hidden">
-        <VideoSection videos={videos.slice(0, 6)} />
-        <ReviewsSection reviews={reviews} />
-      </div>
-      <FAQSection faqs={faqs} />
-      <Contact />
+      <Process />
+      <Reviews reviews={reviews} />
+      <BlogSection posts={blogPosts.slice(0, 3)} />
+      <VideosSection videos={videos.slice(0, 8)} />
+      <Faq faqs={faqs} />
+      <CtaContact />
     </>
   );
 }
