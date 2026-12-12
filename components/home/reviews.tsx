@@ -1,9 +1,11 @@
+import Image from 'next/image';
 import Link from 'next/link';
+import cloudB from '@/public/tasarim/cloud-b.png';
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from '@/components/ui/carousel';
 import { StarRating } from '@/components/star-rating';
 import { formatRating, summarizeReviews } from '@/lib/reviews';
 import type { Review } from '@/types/review';
-import { Reveal } from './reveal';
+import { Split } from './split';
 
 function Initials({ name }: { name: string }) {
   const initials = name
@@ -24,26 +26,18 @@ export default function Reviews({ reviews }: { reviews: Review[] }) {
   const summary = summarizeReviews(reviews)!;
 
   return (
-    <section className="relative overflow-hidden bg-[#f4f7ea] py-20 md:py-28">
+    <section className="relative overflow-hidden bg-white py-20 md:py-28">
       <div aria-hidden="true" className="pointer-events-none absolute inset-0">
-        <div className="soft-cloud drift-b -right-[10%] top-0 h-[320px] w-[50vw] bg-white" />
-        <div className="soft-cloud drift-a -left-[10%] bottom-0 h-[260px] w-[40vw] bg-blush/40" />
+        <Image src={cloudB} alt="" sizes="520px" className="drift-b absolute right-[-8%] top-[-4%] w-[min(40vw,520px)] opacity-80" />
       </div>
 
       <div className="container relative z-10 px-6">
         <div className="mx-auto mb-12 flex max-w-3xl flex-col items-center gap-4 text-center">
-          <Reveal as="span" className="pill-tag bg-white">
-            Danışan yorumları
-          </Reveal>
-          <Reveal
-            as="h2"
-            blur={8}
-            delay={80}
-            className="font-display text-[clamp(32px,4.4vw,60px)] font-normal leading-[1.05] tracking-[-0.03em] text-ink"
-          >
-            Güvene dayalı bir ilişkinin <em className="italic text-olive">yansımaları</em>
-          </Reveal>
-          <Reveal delay={160} className="mt-2 flex flex-col items-center gap-x-6 gap-y-3 sm:flex-row">
+          <span className="pill reveal bg-white">Danışan yorumları</span>
+          <Split className="h2 text-ink">
+            Güvene dayalı bir ilişkinin <em>yansımaları</em>
+          </Split>
+          <div className="reveal mt-2 flex flex-col items-center gap-x-6 gap-y-3 sm:flex-row">
             <div className="flex items-center gap-3">
               <span className="text-4xl font-semibold tracking-tight text-ink">{formatRating(summary.average)}</span>
               <div className="text-left">
@@ -54,7 +48,7 @@ export default function Reviews({ reviews }: { reviews: Review[] }) {
             <Link href="/yorumlar" className="text-sm font-medium text-olive underline-offset-4 hover:underline">
               Tüm yorumları oku <span aria-hidden="true">→</span>
             </Link>
-          </Reveal>
+          </div>
         </div>
 
         <Carousel opts={{ align: 'start', loop: true }} className="mx-auto w-full max-w-6xl">

@@ -52,8 +52,9 @@ const config = {
 					foreground: 'hsl(var(--card-foreground))'
 				},
 				ink: '#121410',
-				olive: { DEFAULT: '#4d6a10', dark: '#3d5509' },
+				olive: '#4d6a10',
 				leaf: '#6f9a0c',
+				line: '#eef0ea',
 				lime: '#b4cd52',
 				pill: '#e7efcf',
 				blush: '#f6c4d6',
@@ -69,7 +70,6 @@ const config = {
 				}
 			},
 			fontFamily: {
-				display: ['"Instrument Serif"', 'Georgia', 'serif'],
 				tight: ['"Inter Tight Variable"', '"Inter Variable"', 'ui-sans-serif', 'system-ui', 'sans-serif']
 			},
 			borderRadius: {

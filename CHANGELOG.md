@@ -2,6 +2,21 @@
 
 Bu projedeki önemli değişiklikler burada tutulur. Sürümler [SemVer](https://semver.org/lang/tr/) kuralını izler.
 
+## [1.4.0] - 2026-12-12
+
+### Değişti
+
+- Ana sayfanın 1.3.0'daki karma tasarımı kaldırıldı; yerine tek bir tasarım geldi: beyaz zemin, zeytin/lime tonları, Inter Tight yazı tipi, bulutlar, kiraz çiçeği vadisi videosu ve buzlu cam kareler. Koyu cam bölümler ve Instrument Serif başlıklar artık yok.
+- Sayfa açılırken bulanık manzaranın üstünden yakınlaşarak tam ekrana geliyor, başlıklar kelime kelime beliriyor ve sayfa yumuşak kaydırılıyor (GSAP, Lenis).
+- Masaüstünde istatistik bölümü kaydırırken sabitleniyor: sayaçlar artarken kartların arkasından kiraz ağacı yükseliyor.
+- Adımlar bölümü dev rakamlı üç panel olarak, iletişim bölümü ay ışıklı vadi görseli üstünde düşen yapraklarla yeniden düzenlendi.
+- Üst menü sade bir hap menüye döndü ve ana sayfada sayfayla birlikte kayıyor. Alt bilgide üç nokta zıplayıp logoya dönüşüyor.
+- Hakkımda, hizmetler, yorumlar, blog, videolar ve SSS bölümleri aynı açık tasarıma uyarlandı.
+
+### Eklendi
+
+- Tasarım görselleri (`public/tasarim/`: hero videosu, bulutlar, ağaç, gece manzarası) projeye eklendi; site başka bir sunucuya bağlı değil.
+
 ## [1.3.0] - 2026-12-11
 
 ### Eklendi

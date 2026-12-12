@@ -3,10 +3,11 @@ import { getHomepageFAQs } from '@/actions/faq-actions';
 import { getReviews } from '@/actions/review-actions';
 import { getPublishedServices } from '@/actions/service-actions';
 import { getVideos } from '@/actions/video-actions';
-import AboutIntro from '@/components/home/about-intro';
+import About from '@/components/home/about';
 import CtaContact from '@/components/home/cta-contact';
 import Faq from '@/components/home/faq';
 import Hero from '@/components/home/hero';
+import HomeMotion from '@/components/home/home-motion';
 import { BlogSection, VideosSection } from '@/components/home/journal';
 import Process from '@/components/home/process';
 import Reviews from '@/components/home/reviews';
@@ -21,6 +22,10 @@ export const metadata: Metadata = {
     canonical: SITE_URL
   }
 };
+
+// Açılış animasyonu için: ilk boyamadan önce sayfayı küçültülmüş başlatır (sabit metin, kullanıcı verisi yok).
+const INTRO_SCRIPT =
+  "if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('home-intro')";
 
 export default async function Home() {
   const [blogPosts, services, faqs, videos, reviews] = await Promise.all([
@@ -37,6 +42,9 @@ export default async function Home() {
 
   return (
     <>
+      {/* Bölümlerden önce gelmeli: sayfadan çıkarken temizliği onlar silinmeden yapar */}
+      <HomeMotion />
+      <script dangerouslySetInnerHTML={{ __html: INTRO_SCRIPT }} />
       <JsonLd data={businessJsonLd} />
       <JsonLd data={personJsonLd} />
       <Hero />
@@ -45,9 +53,9 @@ export default async function Home() {
         reviewCount={reviewSummary?.count}
         serviceCount={services.length}
       />
-      <AboutIntro />
-      <Services services={services} />
       <Process />
+      <About />
+      <Services services={services} />
       <Reviews reviews={reviews} />
       <BlogSection posts={blogPosts.slice(0, 3)} />
       <VideosSection videos={videos.slice(0, 8)} />

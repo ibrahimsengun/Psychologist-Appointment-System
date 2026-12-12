@@ -1,57 +1,65 @@
 'use client';
 
+import Image from 'next/image';
 import { useState } from 'react';
-import { Reveal } from './reveal';
+import cloudA from '@/public/tasarim/cloud-a.png';
+import cloudB from '@/public/tasarim/cloud-b.png';
+import { Split } from './split';
 
 const STEPS = [
   {
     title: 'Randevunuzu alın',
-    text: 'Online takvimden size uygun gün ve saati seçin. Yüz yüze Atakum ofisinde ya da görüntülü görüşmeyle online olarak başlayabilirsiniz.',
-    color: 'text-olive'
+    text: 'Online takvimden size uygun gün ve saati seçin. Atakum ofisinde yüz yüze ya da görüntülü görüşmeyle online başlayabilirsiniz.',
+    color: 'text-olive',
+    cloud: cloudB
   },
   {
     title: 'Tanışma görüşmesi',
-    text: 'İlk görüşmede sizi neyin getirdiğini, beklentilerinizi ve hedeflerinizi birlikte konuşuruz. Her şey gizlilik ilkesiyle korunur.',
-    color: 'text-leaf'
+    text: 'İlk görüşmede sizi neyin getirdiğini, beklentilerinizi ve hedeflerinizi birlikte konuşuruz. Konuşulanlar gizlilik ilkesiyle korunur.',
+    color: 'text-leaf',
+    cloud: cloudA
   },
   {
     title: 'Size özel süreç',
     text: 'İhtiyacınıza göre BDT, psikodinamik ya da çözüm odaklı yaklaşımlarla yapılandırılmış, kişiye özel bir danışmanlık planı yürütülür.',
-    color: 'text-lime'
+    color: 'text-lime',
+    cloud: cloudB
   }
 ];
 
-/** "Süreç nasıl işler?" — masaüstünde üzerine gelince açılan 3 panel, mobilde alt alta liste. */
+/** Adımlar: masaüstünde üzerine gelince açılan 3 dikey panel, mobilde alt alta liste. */
 export default function Process() {
   const [active, setActive] = useState(0);
 
   return (
-    <section className="relative overflow-hidden bg-white pb-10 pt-24 md:h-screen md:min-h-[680px] md:p-0">
-      {/* Dekoratif bulut */}
-      <div aria-hidden="true" className="pointer-events-none absolute -left-[4vw] top-[4vh] z-[3] w-[min(36vw,520px)]">
-        <div className="soft-cloud drift-a relative h-[200px] w-full bg-pill" />
-        <span className="glass-square" style={{ left: '12%', top: '40%', width: '15%' }} />
-        <span className="glass-square" style={{ left: '30%', top: '70%', width: '12%', animationDelay: '1.4s' }} />
-        <span className="glass-square" style={{ left: '46%', top: '30%', width: '12%', animationDelay: '2.6s' }} />
+    <section
+      id="loop"
+      className="relative overflow-hidden bg-white pb-10 pt-[12vh] min-[761px]:h-screen min-[761px]:min-h-[680px] min-[761px]:p-0"
+    >
+      <div
+        data-par="-50"
+        aria-hidden="true"
+        className="loop-cloud pointer-events-none absolute left-[-14vw] top-[2vh] z-[3] w-[62vw] opacity-90 min-[761px]:left-[-4vw] min-[761px]:top-[4vh] min-[761px]:w-[min(36vw,520px)] min-[761px]:opacity-100"
+      >
+        <Image src={cloudA} alt="" sizes="520px" className="drift-a w-full" />
+        <span className="glass" style={{ left: '6%', top: '30%', width: '15%' }} />
+        <span className="glass" style={{ left: '23%', top: '58%', width: '13%' }} />
+        <span className="glass" style={{ left: '38%', top: '24%', width: '13%' }} />
       </div>
 
-      <div className="relative z-[4] flex flex-col items-center gap-4 px-4 text-center md:absolute md:inset-x-0 md:top-[9vh]">
-        <Reveal as="span" className="pill-tag">
-          Süreç nasıl işler?
-        </Reveal>
-        <Reveal
-          as="h2"
-          blur={8}
-          delay={80}
-          className="font-display text-[clamp(32px,4.4vw,60px)] font-normal leading-[1.05] tracking-[-0.03em] text-ink"
-        >
-          İlk adımı atmak, <em className="italic text-olive">düşündüğünüzden</em>
+      <div className="relative z-[4] flex flex-col items-center gap-4 px-4 text-center min-[761px]:absolute min-[761px]:inset-x-0 min-[761px]:top-[9vh]">
+        <span className="pill reveal">Süreç nasıl işler?</span>
+        <Split className="h2 text-ink">
+          İlk adımı atmak
           <br />
-          daha kolay.
-        </Reveal>
+          <em>düşündüğünüzden</em> kolay.
+        </Split>
       </div>
 
-      <ol className="relative z-[2] mt-10 flex flex-col md:absolute md:inset-0 md:mt-0 md:flex-row">
+      <ol
+        id="track"
+        className="relative z-[2] mt-10 flex flex-col min-[761px]:absolute min-[761px]:inset-0 min-[761px]:mt-0 min-[761px]:flex-row"
+      >
         {STEPS.map((step, i) => {
           const isActive = active === i;
           return (
@@ -62,26 +70,32 @@ export default function Process() {
               onMouseEnter={() => setActive(i)}
               onFocus={() => setActive(i)}
               onClick={() => setActive(i)}
-              className={`relative border-t border-[#eef0ea] outline-none transition-[flex-grow] duration-[900ms] ease-[cubic-bezier(.77,0,.18,1)] md:h-full md:flex-[0_0_clamp(96px,11vw,170px)] md:overflow-hidden md:border-r md:border-t-0 md:last:border-r-0 focus-visible:bg-pill/30 ${
-                isActive ? 'md:grow md:cursor-default' : 'md:cursor-pointer'
+              className={`panel relative border-t border-line outline-none min-[761px]:h-full min-[761px]:flex-[0_0_clamp(96px,11vw,170px)] min-[761px]:overflow-hidden min-[761px]:border-r min-[761px]:border-t-0 min-[761px]:transition-[flex-grow] min-[761px]:duration-[900ms] min-[761px]:ease-[cubic-bezier(.77,0,.18,1)] min-[761px]:last:border-r-0 ${
+                isActive ? 'min-[761px]:grow min-[761px]:cursor-default' : 'min-[761px]:cursor-pointer'
               }`}
             >
-              <div className="flex items-end gap-5 px-4 py-7 md:absolute md:bottom-[10vh] md:left-[clamp(14px,1.8vw,28px)] md:w-max md:gap-[clamp(16px,2vw,30px)] md:p-0">
+              <div className="panel-in flex items-end gap-[18px] px-4 py-7 min-[761px]:absolute min-[761px]:bottom-[10vh] min-[761px]:left-[clamp(14px,1.8vw,28px)] min-[761px]:w-max min-[761px]:gap-[clamp(16px,2vw,30px)] min-[761px]:p-0">
                 <span
                   aria-hidden="true"
-                  className={`text-[130px] font-semibold leading-[0.74] tracking-[-0.07em] md:text-[clamp(170px,36vh,380px)] ${step.color}`}
+                  className={`text-[150px] font-semibold leading-[0.74] tracking-[-0.07em] min-[761px]:text-[clamp(170px,36vh,380px)] ${step.color}`}
                 >
                   {i + 1}
                 </span>
                 <div
-                  className={`relative pb-1 md:w-[min(400px,30vw)] ${
+                  className={`relative pb-1 min-[761px]:w-[min(400px,30vw)] ${
                     isActive
-                      ? 'md:translate-x-0 md:opacity-100 md:blur-0 md:transition-[opacity,transform,filter] md:delay-[400ms] md:duration-700'
-                      : 'md:-translate-x-6 md:opacity-0 md:blur-[6px] md:transition-[opacity,transform,filter] md:duration-500'
+                      ? 'min-[761px]:opacity-100 min-[761px]:[filter:none] min-[761px]:[transform:none] min-[761px]:[transition:opacity_.7s_.4s,transform_.9s_.35s_cubic-bezier(.2,.8,.2,1),filter_.7s_.4s]'
+                      : 'min-[761px]:opacity-0 min-[761px]:[filter:blur(6px)] min-[761px]:[transform:translateX(-24px)] min-[761px]:[transition:opacity_.4s,transform_.5s,filter_.4s]'
                   }`}
                 >
+                  <Image
+                    src={step.cloud}
+                    alt=""
+                    sizes="250px"
+                    className="mini-cloud absolute bottom-[calc(100%+clamp(70px,13vh,150px))] left-[-10%] hidden w-[min(18vw,250px)] max-w-none min-[761px]:block"
+                  />
                   <h3 className="mb-3 text-[clamp(20px,1.7vw,26px)] font-normal tracking-[-0.03em] text-ink">{step.title}</h3>
-                  <p className="text-sm leading-[1.45] text-[#2b2e27]">{step.text}</p>
+                  <p className="text-sm leading-[1.4] text-[#2b2e27]">{step.text}</p>
                 </div>
               </div>
             </li>

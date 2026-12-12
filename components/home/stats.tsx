@@ -1,6 +1,7 @@
-import { CountUp } from './count-up';
+import Image from 'next/image';
+import tree from '@/public/tasarim/tree.png';
 import { GridSquares } from './grid-squares';
-import { Reveal } from './reveal';
+import { Split } from './split';
 
 interface StatsProps {
   ratingAverage?: number;
@@ -8,76 +9,80 @@ interface StatsProps {
   serviceCount: number;
 }
 
-const APPROACHES = [
-  'Bilişsel Davranışçı Terapi',
-  'Psikodinamik',
-  'Çözüm Odaklı',
-  'Oyun Terapisi',
-  'Hipnoterapi'
-];
+const APPROACHES = ['BDT', 'Psikodinamik', 'Çözüm Odaklı', 'Oyun Terapisi', 'Hipnoterapi'];
 
-type Card = { label: string; to?: number; decimals?: number; suffix?: string; text?: string };
+type Card = { label: string; to: number; dec: number; suf: string };
 
 export default function Stats({ ratingAverage, reviewCount, serviceCount }: StatsProps) {
   const cards: Card[] = [];
   if (ratingAverage && reviewCount) {
-    cards.push({ label: 'Google Puanı', to: ratingAverage, decimals: 1, suffix: '/5' });
-    cards.push({ label: 'Google Yorumu', to: reviewCount });
+    cards.push({ label: 'Google Puanı', to: Number(ratingAverage.toFixed(1)), dec: 1, suf: '/5' });
+    cards.push({ label: 'Google Yorumu', to: reviewCount, dec: 0, suf: '' });
   }
-  if (serviceCount > 0) cards.push({ label: 'Danışmanlık Alanı', to: serviceCount });
-  cards.push({ label: 'Her Gün Açık', text: '10–21' });
-  if (cards.length < 4) cards.push({ label: 'Online Görüşme', text: '81 il' });
+  if (serviceCount > 0) cards.push({ label: 'Danışmanlık Alanı', to: serviceCount, dec: 0, suf: '' });
+  cards.push({ label: 'Online Hizmet', to: 81, dec: 0, suf: ' il' });
+  if (cards.length < 4) cards.push({ label: 'Uygulayıcı Eğitimi', to: 6, dec: 0, suf: '' });
 
   return (
-    <section className="relative overflow-hidden bg-white py-20 md:py-28">
-      <GridSquares count={16} seed={7} />
+    <section
+      id="stats"
+      className="relative overflow-hidden bg-white pb-[300px] pt-[90px] min-[901px]:h-screen min-[901px]:min-h-[680px] min-[901px]:p-0"
+    >
+      <GridSquares count={22} seed={5} />
 
-      <div className="container relative z-10 flex flex-col items-center gap-5 px-4 text-center">
-        <Reveal as="span" className="pill-tag">
-          Güvenle yanınızda
-        </Reveal>
-        <Reveal
-          as="h2"
-          blur={8}
-          delay={80}
-          className="mb-4 font-display text-[clamp(32px,4.4vw,60px)] font-normal leading-[1.05] tracking-[-0.03em] text-ink"
-        >
+      <div className="absolute bottom-0 left-1/2 z-[2] w-[min(340px,58vw)] -translate-x-1/2 min-[901px]:bottom-[-2%]">
+        <Image id="tree" src={tree} alt="" sizes="340px" className="w-full" />
+      </div>
+
+      <div className="relative z-[3] flex h-full flex-col items-center justify-center gap-[22px] px-4 text-center">
+        <span className="pill reveal">Danışanlar bize güveniyor</span>
+        <Split className="h2 mb-[18px] text-ink">
           Yüz yüze Atakum&apos;da,
           <br />
-          <em className="italic text-olive">online</em> Türkiye&apos;nin her yerinde.
-        </Reveal>
+          <em>online</em> her yerde.
+        </Split>
 
-        <div className="grid w-full max-w-[880px] grid-cols-2 gap-3 md:grid-cols-4">
-          {cards.slice(0, 4).map((card, i) => (
-            <Reveal
-              key={card.label}
-              delay={i * 80}
-              y={40}
-              className="ticket flex h-[124px] flex-col justify-between rounded-[22px] bg-lime px-5 py-4 text-left md:h-[150px] md:px-6"
+        <div className="cards relative z-[4] grid w-[min(880px,100%)] grid-cols-2 gap-3 min-[901px]:grid-cols-4">
+          {cards.slice(0, 4).map((c) => (
+            <div
+              key={c.label}
+              className="card ticket flex h-[120px] flex-col justify-between rounded-[22px] bg-lime px-[22px] py-[18px] text-left min-[901px]:h-[150px]"
             >
-              <span className="text-[11px] font-medium text-[#2a3410]">{card.label}</span>
-              <b className="text-[clamp(30px,3.4vw,44px)] font-semibold leading-none tracking-[-0.04em] text-[#151a08]">
-                {card.text ?? <CountUp to={card.to!} decimals={card.decimals} suffix={card.suffix} />}
+              <span className="text-[10.5px] font-medium text-[#2a3410]">{c.label}</span>
+              <b
+                data-to={c.to}
+                data-dec={c.dec}
+                data-suf={c.suf}
+                className="text-[clamp(30px,3.4vw,44px)] font-semibold leading-none tracking-[-0.04em] text-[#151a08] tabular-nums"
+              >
+                {c.to.toLocaleString('tr-TR', { minimumFractionDigits: c.dec, maximumFractionDigits: c.dec })}
+                {c.suf}
               </b>
-            </Reveal>
+            </div>
           ))}
         </div>
         <div
           aria-hidden="true"
-          className="-mt-3 h-2.5 w-[min(820px,94%)] rounded-[50%] bg-[radial-gradient(closest-side,rgba(0,0,0,.08),transparent)]"
+          className="relative z-[3] -mt-[18px] h-2.5 w-[min(820px,94%)] rounded-[50%] bg-[radial-gradient(closest-side,rgba(0,0,0,.08),transparent)]"
         />
 
-        <Reveal className="mt-6 w-full max-w-[920px]">
-          <p className="mb-4 text-xs uppercase tracking-[0.2em] text-ink/40">Kullandığım yaklaşımlar</p>
-          <ul className="flex flex-wrap items-center justify-center gap-x-8 gap-y-3 text-[17px] font-semibold tracking-[-0.02em] text-ink/80 md:text-xl">
-            {APPROACHES.map((name, i) => (
-              <li key={name} className="flex items-center gap-8">
-                {i > 0 && <span aria-hidden="true" className="hidden h-1.5 w-1.5 rounded-full bg-lime md:inline-block" />}
-                {name}
+        <div className="relative flex w-[min(860px,100%)] justify-center">
+          <div
+            id="band"
+            aria-hidden="true"
+            className="absolute left-1/2 top-[-6px] z-[5] hidden h-16 w-[min(340px,58vw)] -translate-x-1/2 bg-white/[.12] backdrop-blur-[14px] [mask-image:linear-gradient(90deg,transparent,#000_18%,#000_82%,transparent)] [-webkit-mask-image:linear-gradient(90deg,transparent,#000_18%,#000_82%,transparent)] min-[901px]:block"
+          />
+          <ul
+            aria-label="Kullandığım yaklaşımlar"
+            className="relative z-[6] flex w-[min(860px,100%)] flex-wrap justify-center gap-x-[26px] gap-y-[14px] px-2.5 py-1.5 text-[17px] font-bold tracking-[-0.03em] text-[#151515] min-[901px]:flex-nowrap min-[901px]:justify-between min-[901px]:gap-6 min-[901px]:text-[21px]"
+          >
+            {APPROACHES.map((a, i) => (
+              <li key={a} className={`whitespace-nowrap ${i % 2 === 1 ? 'font-normal' : ''}`}>
+                {a}
               </li>
             ))}
           </ul>
-        </Reveal>
+        </div>
       </div>
     </section>
   );

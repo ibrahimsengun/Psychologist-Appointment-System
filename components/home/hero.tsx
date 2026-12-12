@@ -1,134 +1,97 @@
 import Image from 'next/image';
-import Link from 'next/link';
-import { ArrowRight, CalendarDays, MapPin, Video } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { TrackedLink } from '@/components/tracked-link';
-import { GridSquares } from './grid-squares';
+import cloudA from '@/public/tasarim/cloud-a.png';
+import cloudB from '@/public/tasarim/cloud-b.png';
+import { Split } from './split';
 
-const PORTRAIT =
-  'https://amajmmkliepackibyxqe.supabase.co/storage/v1/object/public/blog-images/WhatsApp%20Image%202026-04-05%20at%2013.58.05.jpeg';
-
-// [sol %, üst %, boyut] — portrenin çevresinde süzülen buzlu cam kareler
-const GLASS_SQUARES: [number, number, 'sm' | 'lg'][] = [
-  [4, 58, 'lg'],
-  [4, 70, 'lg'],
-  [9.5, 70, 'lg'],
-  [4, 82, 'lg'],
-  [26, 76, 'sm'],
-  [70, 62, 'sm'],
-  [88, 56, 'lg'],
-  [88, 68, 'lg'],
-  [82.5, 80, 'lg'],
-  [93.5, 80, 'lg']
+// [sol %, üst %] — video üstünde yanıp sönen buzlu cam kareler
+export const HERO_GLASS: [number, number][] = [
+  [3, 64], [3, 71], [6.5, 71], [10, 71], [3, 78], [-1, 70],
+  [45.5, 76], [49, 80], [49, 76], [52.5, 76],
+  [86, 58], [86, 67], [82, 76], [89.5, 76], [86, 84]
 ];
 
 export default function Hero() {
   return (
-    <section className="relative isolate overflow-hidden bg-white pb-16 md:pb-24">
-      <GridSquares count={22} seed={3} />
+    <section
+      id="hero"
+      className="home-hero relative h-[100svh] min-h-[560px] overflow-hidden bg-white md:h-screen md:min-h-[620px]"
+    >
+      {/* Bulutlar */}
+      <div
+        data-par="-60"
+        className="cloud-l pointer-events-none absolute left-[-18vw] top-[6%] w-[70vw] md:left-[-5%] md:top-[-3%] md:w-[min(44vw,640px)]"
+      >
+        <Image src={cloudA} alt="" priority sizes="(max-width: 760px) 70vw, 640px" className="drift-a w-full" />
+      </div>
+      <div
+        data-par="-90"
+        className="cloud-r pointer-events-none absolute right-[-20vw] top-[10%] w-[66vw] md:right-[-6%] md:top-[2%] md:w-[min(42vw,620px)]"
+      >
+        <Image src={cloudB} alt="" priority sizes="(max-width: 760px) 66vw, 620px" className="drift-b w-full" />
+      </div>
 
-      {/* Yumuşak bulut lekeleri */}
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-0">
-        <div className="soft-cloud drift-a -left-[8%] -top-[6%] h-[340px] w-[min(48vw,640px)] bg-blush/50" />
-        <div className="soft-cloud drift-b -right-[8%] top-[2%] h-[300px] w-[min(44vw,600px)] bg-pill" />
-        <div className="soft-cloud drift-a bottom-[8%] left-1/2 h-[360px] w-[min(70vw,900px)] -translate-x-1/2 bg-lime/25" />
+      {/* Başlık */}
+      <div id="heroTitle" className="absolute inset-x-0 top-[22%] z-[6] flex flex-col items-center px-4 text-center md:top-[27%]">
+        <Split
+          as="h1"
+          className="hero-title text-[clamp(34px,5.2vw,76px)] font-normal leading-[1.04] tracking-[-0.045em] text-ink"
+        >
+          Samsun Psikolog &amp;
+          <br />
+          <em>Aile Danışmanı</em>
+        </Split>
+        <div className="hero-sub mt-5 flex flex-col items-center gap-4">
+          <p className="max-w-md text-sm leading-relaxed text-[#2b2e27] md:text-[15px]">
+            Atakum&apos;da yüz yüze, Türkiye genelinde online psikolojik danışmanlık. Yetişkin, çift, aile ve
+            çocuk-ergen alanlarında bilimsel temelli destek.
+          </p>
+          <TrackedLink
+            href="/appointment"
+            title="Hemen Randevu Al"
+            event="click_appointment"
+            eventSource="hero"
+            className="btn"
+          >
+            Randevu Al
+            <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          </TrackedLink>
+        </div>
+      </div>
+
+      {/* Kiraz çiçeği vadisi videosu */}
+      <div className="hero-media absolute inset-x-0 bottom-0 z-[2] h-[66%] [mask-image:linear-gradient(to_bottom,transparent_0,#000_14%)] [-webkit-mask-image:linear-gradient(to_bottom,transparent_0,#000_14%)] md:h-[72%] md:[mask-image:linear-gradient(to_bottom,transparent_0,#000_22%)] md:[-webkit-mask-image:linear-gradient(to_bottom,transparent_0,#000_22%)]">
+        <video
+          id="heroVideo"
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="auto"
+          poster="/_next/image?url=%2Ftasarim%2Fhero-poster.png&w=1920&q=75"
+          src="/tasarim/hero.mp4"
+          aria-hidden="true"
+          className="h-full w-full origin-bottom scale-[1.12] object-cover object-[38%_100%] md:scale-100 md:object-[center_70%]"
+        />
       </div>
 
       {/* Buzlu cam kareler */}
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-[5] hidden md:block">
-        {GLASS_SQUARES.map(([x, y, size], i) => (
-          <span
-            key={i}
-            className="glass-square"
-            style={{
-              left: `${x}%`,
-              top: `${y}%`,
-              width: size === 'sm' ? 'clamp(28px,3.4vw,44px)' : 'clamp(36px,5.4vw,74px)',
-              animationDelay: `${(i * 0.7) % 4}s`,
-              animationDuration: `${4 + (i % 3)}s`
-            }}
-          />
-        ))}
-      </div>
-
-      <div className="container relative z-10 flex flex-col items-center px-4 pt-10 text-center md:pt-16">
-        <span className="pill-tag">
-          <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-olive" />
-          Samsun · Atakum · Online
-        </span>
-
-        <h1 className="mt-6 font-display text-[clamp(46px,7.4vw,112px)] font-normal leading-[0.98] tracking-[-0.035em] text-ink">
-          Samsun Psikolog
-          <br />
-          <span className="text-ink/40">&amp;</span> <em className="italic text-olive">Aile Danışmanı</em>
-        </h1>
-
-        <p className="mt-6 max-w-2xl text-base leading-relaxed text-ink/70 md:text-lg">
-          Samsun&apos;un Atakum, İlkadım, Canik ve tüm ilçelerinde yetişkin, çocuk ve aile danışmanlığı
-          alanlarında bilimsel temelli, güvenli ve empatik psikolojik destek.{' '}
-          <span className="font-medium text-ink">Yüz yüze ve online</span> danışmanlık.
-        </p>
-
-        {/* Randevu çağrısı: e-posta kutusu görünümünde cam hap */}
-        <TrackedLink
-          href="/appointment"
-          title="Hemen Randevu Al"
-          event="click_appointment"
-          eventSource="hero"
-          className="frost group mt-8 flex w-full max-w-md items-center gap-3 rounded-full py-2 pl-6 pr-2 text-left transition-shadow hover:shadow-lg"
-        >
-          <CalendarDays className="h-5 w-5 shrink-0 text-olive" aria-hidden="true" />
-          <span className="flex-1 text-sm text-ink/60 md:text-base">Size uygun bir saat seçin</span>
-          <span className="btn-olive h-11 w-11 shrink-0 rounded-full p-0 md:w-auto md:px-5">
-            <span className="hidden text-sm md:inline">Randevu Al</span>
-            <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
-          </span>
-        </TrackedLink>
-
-        <Link
-          href="#hakkimda"
-          title="Hakkımda Daha Fazla Bilgi"
-          className="mt-4 text-sm font-medium text-ink/60 underline-offset-4 transition-colors hover:text-ink hover:underline"
-        >
-          Önce beni tanıyın ↓
-        </Link>
-
-        {/* Portre ve bilgi kartları */}
-        <div className="relative mt-12 w-full max-w-[420px] md:mt-16">
-          <div className="relative overflow-hidden rounded-[32px] shadow-[0_40px_80px_-30px_rgba(30,45,5,0.45)]">
-            <Image
-              src={PORTRAIT}
-              alt="Samsun Psikolog Uzman Psk. Lokman Yılmaz"
-              width={550}
-              height={700}
-              sizes="(max-width: 768px) 90vw, 420px"
-              className="h-auto w-full object-cover"
-              priority
-              fetchPriority="high"
-              quality={75}
+      <div id="heroGlass" aria-hidden="true" className="pointer-events-none absolute inset-0 z-[5]">
+        {HERO_GLASS.map(([x, y], i) => {
+          const center = x > 40 && x < 60;
+          return (
+            <span
+              key={i}
+              className={`glass ${i % 2 === 1 ? 'hidden md:block' : ''}`}
+              style={{
+                left: `${x}%`,
+                top: `${y}%`,
+                width: center ? 'clamp(28px,3.4vw,44px)' : 'clamp(36px,5.4vw,74px)'
+              }}
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/25 via-transparent to-transparent" />
-          </div>
-
-          <div className="frost absolute -left-6 bottom-10 hidden items-center gap-3 rounded-2xl p-3 pr-5 text-left md:-left-40 md:flex">
-            <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-pill text-olive">
-              <MapPin className="h-5 w-5" aria-hidden="true" />
-            </span>
-            <span>
-              <span className="block text-sm font-semibold text-ink">Atakum, Samsun</span>
-              <span className="block text-xs text-ink/60">Yüz yüze görüşme</span>
-            </span>
-          </div>
-
-          <div className="frost absolute -right-6 top-10 hidden items-center gap-3 rounded-2xl p-3 pr-5 text-left md:-right-44 md:flex">
-            <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-pill text-olive">
-              <Video className="h-5 w-5" aria-hidden="true" />
-            </span>
-            <span>
-              <span className="block text-sm font-semibold text-ink">Online danışmanlık</span>
-              <span className="block text-xs text-ink/60">Türkiye geneli</span>
-            </span>
-          </div>
-        </div>
+          );
+        })}
       </div>
     </section>
   );

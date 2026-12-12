@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { ArrowRight, Menu, X } from 'lucide-react';
+import { Menu, X } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { useAnalytics } from '@/hooks/use-analytics';
 import { getAdminEmail } from '@/actions/auth-actions';
@@ -57,7 +57,7 @@ export default function Header() {
   useEffect(() => setIsOpen(false), [pathname]);
 
   return (
-    <header className="sticky top-0 z-50 w-full">
+    <header className={`${pathname === '/' ? 'absolute inset-x-0 top-0' : 'sticky top-0'} z-50 w-full`}>
       {adminEmail && (
         <div className="bg-ink text-white">
           <div className="container flex items-center justify-between py-1.5 text-xs">
@@ -73,21 +73,20 @@ export default function Header() {
         </div>
       )}
 
-      <div className="px-3 pt-3 md:pt-5">
+      <div className="px-3 pt-4 md:pt-[22px]">
         <div
-          className={`mx-auto flex max-w-5xl items-center justify-between gap-4 rounded-full bg-white/90 py-1.5 pl-4 pr-1.5 backdrop-blur-md transition-shadow duration-300 md:pl-5 ${
+          className={`mx-auto flex w-fit max-w-full items-center justify-between gap-[18px] rounded-full bg-white/90 py-[5px] pl-3 pr-[5px] backdrop-blur-[8px] transition-shadow duration-300 md:gap-6 md:pl-4 lg:gap-[44px] ${
             scrolled || isOpen
               ? 'shadow-[0_0_0_1px_rgba(0,0,0,.06),0_10px_30px_rgba(0,0,0,.08)]'
               : 'shadow-[0_0_0_1px_rgba(0,0,0,.05),0_6px_18px_rgba(0,0,0,.05)]'
           }`}
         >
           <Link href="/" title="Ana Sayfaya Dön" className="flex min-w-0 items-center gap-2 text-ink">
-            <Mark className="h-5 w-7 shrink-0 text-olive" />
+            <Mark className="h-[22px] w-[30px] shrink-0" />
             <span className="min-w-0 leading-tight">
-              <span className="block truncate text-[15px] font-semibold tracking-[-0.03em]">
+              <span className="block truncate text-[17px] font-medium tracking-[-0.04em] md:text-[19px]">
                 <span className="hidden sm:inline">Uzm. Psk. </span>Lokman Yılmaz
               </span>
-              <span className="hidden text-[11px] text-ink/50 sm:block">Psikolog &amp; Aile Danışmanı</span>
             </span>
           </Link>
 
@@ -101,7 +100,7 @@ export default function Header() {
                   title={link.title}
                   aria-current={active ? 'page' : undefined}
                   onClick={link.href === '/contact' ? () => trackContactClick('header') : undefined}
-                  className={`rounded-full px-3 py-2 text-sm font-medium transition-colors ${
+                  className={`rounded-full px-2.5 py-1.5 text-[13px] font-medium transition-colors ${
                     active ? 'bg-pill text-ink' : 'text-ink/60 hover:text-ink'
                   }`}
                 >
@@ -116,14 +115,14 @@ export default function Header() {
               href="/appointment"
               title="Online veya Yüz Yüze Randevu Al"
               onClick={() => trackAppointmentClick('header')}
-              className="btn-olive h-10 px-4 text-[13px] md:px-5"
+              className="btn"
             >
               Randevu Al
-              <ArrowRight className="hidden h-4 w-4 sm:block" aria-hidden="true" />
+              
             </Link>
             <button
               type="button"
-              className="flex h-10 w-10 items-center justify-center rounded-full text-ink transition-colors hover:bg-pill lg:hidden"
+              className="flex h-9 w-9 items-center justify-center rounded-full text-ink transition-colors hover:bg-pill lg:hidden"
               onClick={() => setIsOpen((v) => !v)}
               aria-expanded={isOpen}
               aria-controls="mobile-menu"
@@ -137,7 +136,7 @@ export default function Header() {
         {/* Mobil menü */}
         <div
           id="mobile-menu"
-          className={`mx-auto max-w-5xl overflow-hidden transition-all duration-300 ease-out lg:hidden ${
+          className={`mx-auto max-w-md overflow-hidden transition-all duration-300 ease-out lg:hidden ${
             isOpen ? 'mt-2 max-h-[480px] opacity-100' : 'pointer-events-none max-h-0 opacity-0'
           }`}
         >

@@ -2,7 +2,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
 import type { Service } from '@/types/service';
-import { Reveal } from './reveal';
+import { Split } from './split';
 
 const FEATURED_COUNT = 6;
 
@@ -12,111 +12,92 @@ export default function Services({ services }: { services: Service[] }) {
   const others = services.slice(FEATURED_COUNT);
 
   return (
-    <section id="hizmetler" className="relative scroll-mt-24 overflow-hidden bg-black px-6 pb-28 pt-8 text-white md:pb-40">
-      <div
-        aria-hidden="true"
-        className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_rgba(255,255,255,0.03)_0%,_transparent_60%)]"
-      />
-      <div className="relative mx-auto max-w-6xl">
-        <Reveal y={30} className="mb-12 flex items-end justify-between gap-6 md:mb-16">
-          <h2 className="text-3xl tracking-tight md:text-5xl">
-            Samsun psikolojik <em className="serif-em text-white/60">danışmanlık</em> hizmetleri
-          </h2>
-          <Link
-            href="/hizmetler"
-            title="Tüm Psikolojik Danışmanlık Hizmetlerini Gör"
-            className="hidden shrink-0 text-sm text-white/40 transition-colors hover:text-white md:block"
-          >
-            Tüm hizmetler →
-          </Link>
-        </Reveal>
+    <section id="hizmetler" className="scroll-mt-24 bg-[#f6f8f1] py-24 md:py-32">
+      <div className="mx-auto w-[min(1120px,calc(100%-32px))]">
+        <div className="mb-12 flex flex-col items-center gap-4 text-center">
+          <span className="pill reveal bg-white">Hizmetler</span>
+          <Split className="h2 text-ink">
+            Samsun psikolojik
+            <br />
+            <em>danışmanlık</em> hizmetleri
+          </Split>
+        </div>
 
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-2 md:gap-8 lg:grid-cols-3">
+        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {featured.map((service, i) => {
             const body = (
               <>
-                <div className="relative aspect-video overflow-hidden">
-                  {service.cover_image ? (
+                <div className="relative aspect-[16/10] overflow-hidden rounded-[16px] bg-pill">
+                  {service.cover_image && (
                     <Image
                       src={service.cover_image}
                       alt={service.name}
                       fill
-                      sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 380px"
+                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 360px"
                       className="object-cover transition-transform duration-700 group-hover:scale-105"
                     />
-                  ) : (
-                    <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_30%,#4d6a10_0%,#121410_70%)] transition-transform duration-700 group-hover:scale-105" />
                   )}
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent" />
                 </div>
-                <div className="p-6 md:p-8">
-                  <div className="mb-4 flex items-center justify-between">
-                    <span className="text-xs uppercase tracking-widest text-white/40">
-                      {String(i + 1).padStart(2, '0')} · Hizmet
-                    </span>
-                    {service.slug && (
-                      <span className="liquid-glass rounded-full p-2 text-white transition-colors group-hover:text-lime">
-                        <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-                      </span>
+                <div className="flex items-start justify-between gap-3 px-2 pb-2 pt-4">
+                  <div>
+                    <span className="text-[10.5px] font-medium text-[#2a3410]/70">{String(i + 1).padStart(2, '0')}</span>
+                    <h3 className="mt-1 text-[20px] font-normal tracking-[-0.03em] text-ink">{service.name}</h3>
+                    {service.description && (
+                      <p className="mt-2 line-clamp-2 text-sm leading-[1.4] text-[#2b2e27]">{service.description}</p>
                     )}
                   </div>
-                  <h3 className="mb-3 text-xl tracking-tight text-white md:text-2xl">{service.name}</h3>
-                  {service.description && (
-                    <p className="line-clamp-3 text-sm leading-relaxed text-white/50">{service.description}</p>
+                  {service.slug && (
+                    <span className="mt-1 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-pill text-olive transition-colors group-hover:bg-olive group-hover:text-white">
+                      <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                    </span>
                   )}
                 </div>
               </>
             );
-
-            return (
-              <Reveal key={service.id} y={50} delay={(i % 3) * 150}>
-                {service.slug ? (
-                  <Link
-                    href={`/hizmetler/${service.slug}`}
-                    title={`${service.name} Hizmet Detayları`}
-                    className="liquid-glass group block h-full rounded-3xl"
-                  >
-                    {body}
-                  </Link>
-                ) : (
-                  <div className="liquid-glass group h-full rounded-3xl">{body}</div>
-                )}
-              </Reveal>
+            return service.slug ? (
+              <Link
+                key={service.id}
+                href={`/hizmetler/${service.slug}`}
+                title={`${service.name} Hizmet Detayları`}
+                className="card-reveal group rounded-[22px] bg-white p-2 shadow-[0_0_0_1px_rgba(0,0,0,.04)] transition-shadow hover:shadow-[0_20px_40px_rgba(30,45,5,.1)]"
+              >
+                {body}
+              </Link>
+            ) : (
+              <div key={service.id} className="card-reveal group rounded-[22px] bg-white p-2">
+                {body}
+              </div>
             );
           })}
         </div>
 
         {others.length > 0 && (
-          <Reveal className="mt-14">
-            <p className="mb-5 text-xs uppercase tracking-widest text-white/40">Diğer hizmetler</p>
-            <ul className="flex flex-wrap gap-2.5">
+          <div className="reveal mt-12 text-center">
+            <p className="mb-4 text-xs font-medium text-[#2a3410]/70">Diğer hizmetler</p>
+            <ul className="flex flex-wrap justify-center gap-2">
               {others.map((service) => (
                 <li key={service.id}>
                   {service.slug ? (
                     <Link
                       href={`/hizmetler/${service.slug}`}
                       title={`${service.name} Hizmet Detayları`}
-                      className="liquid-glass inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-sm text-white/80 transition-colors hover:bg-white/10 hover:text-white"
+                      className="pill bg-white text-[12px] shadow-[0_0_0_1px_rgba(0,0,0,.05)] hover:bg-lime"
                     >
                       {service.name}
-                      <ArrowUpRight className="h-3.5 w-3.5 text-lime" aria-hidden="true" />
                     </Link>
                   ) : (
-                    <span className="liquid-glass inline-flex rounded-full px-4 py-2 text-sm text-white/70">{service.name}</span>
+                    <span className="pill bg-white text-[12px]">{service.name}</span>
                   )}
                 </li>
               ))}
             </ul>
-          </Reveal>
+          </div>
         )}
 
-        <div className="mt-12 text-center md:hidden">
-          <Link
-            href="/hizmetler"
-            title="Tüm Psikolojik Danışmanlık Hizmetlerini Gör"
-            className="liquid-glass inline-flex rounded-full px-8 py-3 text-sm font-medium text-white"
-          >
+        <div className="mt-10 text-center">
+          <Link href="/hizmetler" title="Tüm Psikolojik Danışmanlık Hizmetlerini Gör" className="btn">
             Tüm hizmetler
+            <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
           </Link>
         </div>
       </div>

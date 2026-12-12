@@ -5,23 +5,16 @@ import { cleanBlogTitle } from '@/lib/blog-title';
 import type { BlogPostListItem } from '@/types/blog';
 import { extractYouTubeId, type Video } from '@/types/video';
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from '@/components/ui/carousel';
-import { Reveal } from './reveal';
+import { Split } from './split';
 
 function SectionHead({ tag, title, href, linkLabel, linkTitle }: { tag: string; title: React.ReactNode; href: string; linkLabel: string; linkTitle: string }) {
   return (
     <div className="mb-10 flex flex-col items-start justify-between gap-4 md:mb-14 md:flex-row md:items-end">
       <div className="flex flex-col items-start gap-4">
-        <Reveal as="span" className="pill-tag">
-          {tag}
-        </Reveal>
-        <Reveal
-          as="h2"
-          blur={8}
-          delay={80}
-          className="font-display text-[clamp(32px,4.4vw,60px)] font-normal leading-[1.05] tracking-[-0.03em] text-ink"
-        >
+        <span className="pill reveal">{tag}</span>
+        <Split className="h2 text-ink">
           {title}
-        </Reveal>
+        </Split>
       </div>
       <Link
         href={href}
@@ -45,7 +38,7 @@ export function BlogSection({ posts }: { posts: BlogPostListItem[] }) {
           tag="Makaleler & yazılar"
           title={
             <>
-              Psikoloji <em className="italic text-olive">üzerine</em> yazılar
+              Psikoloji <em>üzerine</em> yazılar
             </>
           }
           href="/blog"
@@ -57,7 +50,7 @@ export function BlogSection({ posts }: { posts: BlogPostListItem[] }) {
           {posts.map((post, i) => {
             const title = cleanBlogTitle(post.title);
             return (
-              <Reveal key={post.id} delay={i * 120} y={40}>
+              <div key={post.id} className="card-reveal">
                 <Link href={`/blog/${post.slug}`} title={title} className="group block">
                   <div className="relative aspect-[4/3] overflow-hidden rounded-[22px] bg-pill">
                     {post.cover_image && (
@@ -89,7 +82,7 @@ export function BlogSection({ posts }: { posts: BlogPostListItem[] }) {
                   </h3>
                   {post.excerpt && <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-ink/60">{post.excerpt}</p>}
                 </Link>
-              </Reveal>
+              </div>
             );
           })}
         </div>
@@ -111,7 +104,7 @@ export function VideosSection({ videos }: { videos: Video[] }) {
           tag="Videolar"
           title={
             <>
-              Kısa, <em className="italic text-olive">bilgilendirici</em> videolar
+              Kısa, <em>bilgilendirici</em> videolar
             </>
           }
           href="/videolar"

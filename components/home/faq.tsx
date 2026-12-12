@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 import type { FAQ } from '@/types/faq';
-import { Reveal } from './reveal';
+import { Split } from './split';
 
 export default function Faq({ faqs }: { faqs: FAQ[] }) {
   if (faqs.length === 0) return null;
@@ -25,17 +25,10 @@ export default function Faq({ faqs }: { faqs: FAQ[] }) {
       />
       <div className="container grid grid-cols-1 gap-10 px-6 md:grid-cols-[1fr_1.6fr] md:gap-16">
         <div className="flex flex-col items-start gap-4 md:sticky md:top-28 md:self-start">
-          <Reveal as="span" className="pill-tag">
-            Sıkça sorulanlar
-          </Reveal>
-          <Reveal
-            as="h2"
-            blur={8}
-            delay={80}
-            className="font-display text-[clamp(32px,4.4vw,60px)] font-normal leading-[1.05] tracking-[-0.03em] text-ink"
-          >
-            Aklınıza <em className="italic text-olive">takılanlar</em>
-          </Reveal>
+          <span className="pill reveal">Sıkça sorulanlar</span>
+          <Split className="h2 text-ink">
+            Aklınıza <em>takılanlar</em>
+          </Split>
           <p className="max-w-sm text-ink/60">
             Psikolojik danışmanlık süreciyle ilgili merak ettiğiniz soruların cevapları.
           </p>

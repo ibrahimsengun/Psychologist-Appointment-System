@@ -1,8 +1,6 @@
 import '@fontsource-variable/inter/wght.css';
 import '@fontsource-variable/inter/wght-italic.css';
 import '@fontsource-variable/inter-tight/wght.css';
-import '@fontsource/instrument-serif/400.css';
-import '@fontsource/instrument-serif/400-italic.css';
 import { Toaster } from 'sonner';
 import './globals.css';
 import { TooltipProvider } from '@/components/ui/tooltip';

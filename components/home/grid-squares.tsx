@@ -14,7 +14,7 @@ export function GridSquares({ count, seed = 1 }: { count: number; seed?: number 
     left: Math.floor(rand() * 30) * 48 - 10,
     top: Math.floor(rand() * 6) * 48 + 6,
     delay: (rand() * 4).toFixed(2),
-    duration: (3.6 + rand() * 3).toFixed(2)
+    duration: (2.4 + rand() * 3).toFixed(2)
   }));
 
   return (
@@ -26,7 +26,7 @@ export function GridSquares({ count, seed = 1 }: { count: number; seed?: number 
         {squares.map((sq) => (
           <span
             key={sq.key}
-            className="grid-square"
+            className="grid-sq"
             style={{
               left: sq.left,
               top: sq.top,
